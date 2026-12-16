@@ -2,13 +2,19 @@
 import TodoItem from './TodoItem.vue'
 
 defineProps({
-  todos: { type: Array, required: true }
+  todos: { type: Array, required: true },
+  deleteTodo: { type: Function, required: true }
 })
 </script>
 
 <template>
   <ul class="todo-list">
-    <TodoItem v-for="todo in todos" :key="todo.id" :todo="todo" />
+    <TodoItem
+      v-for="todo in todos"
+      :key="todo.id"
+      :todo="todo"
+      :delete-todo="deleteTodo"
+    />
     <li v-if="todos.length === 0" class="empty">暂时没有任务</li>
   </ul>
 </template>

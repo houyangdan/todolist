@@ -1,6 +1,7 @@
 <script setup>
 defineProps({
-  todo: { type: Object, required: true }
+  todo: { type: Object, required: true },
+  deleteTodo: { type: Function, required: true }
 })
 </script>
 
@@ -14,6 +15,8 @@ defineProps({
     </div>
 
     <span class="time">{{ todo.time }}</span>
+
+    <button class="delete" type="button" aria-label="删除" @click="deleteTodo(todo.id)">×</button>
   </li>
 </template>
 
@@ -77,5 +80,29 @@ defineProps({
   flex: none;
   font-size: 12px;
   color: var(--muted);
+}
+
+.delete {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 20px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.todo-item:hover .delete {
+  opacity: 1;
+}
+
+.delete:hover {
+  background: rgba(255, 92, 92, 0.12);
+  color: #ff5c5c;
 }
 </style>
